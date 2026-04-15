@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Black Side Solutions — Informática & Reparação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #050608;
+      --dark: #0a0c10;
+      --card: #0d1117;
+      --accent: #1d8cf8;
+      --accent2: #00d4ff;
+      --muted: #4a5568;
+      --text: #c9d1d9;
+      --white: #f0f6fc;
+      --border: #161b22;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--black); color: var(--text); overflow-x: hidden; cursor: none; }
+
+    .cursor { position: fixed; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s; box-shadow: 0 0 14px var(--accent); }
+    .cursor-ring { position: fixed; width: 38px; height: 38px; border: 1px solid rgba(29,140,248,.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .12s ease; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 22px 60px; background: rgba(5,6,8,.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--white); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 36px; list-style: none; }
+    nav ul a { text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    nav ul a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #fff !important; padding: 10px 24px; border-radius: 2px; font-weight: 700 !important; transition: background .2s, box-shadow .2s; }
+    .nav-cta:hover { background: var(--accent2) !important; box-shadow: 0 0 20px rgba(29,140,248,.4); }
+
+    .wa-float { position: fixed; bottom: 32px; right: 32px; z-index: 300; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 24px rgba(37,211,102,.4); transition: transform .2s, box-shadow .2s; animation: waPulse 2.5s infinite; }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(37,211,102,.6); }
+    @keyframes waPulse { 0%,100%{ box-shadow: 0 4px 24px rgba(37,211,102,.4); } 50%{ box-shadow: 0 4px 40px rgba(37,211,102,.7); } }
+
+    #hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 140px 60px 80px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 45%, rgba(29,140,248,.09) 0%, transparent 60%), radial-gradient(ellipse at 15% 75%, rgba(0,212,255,.06) 0%, transparent 50%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(29,140,248,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(29,140,248,.05) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%); }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(29,140,248,.35); border-radius: 2px; padding: 8px 20px; margin-bottom: 36px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); animation: fadeUp .8s ease both; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(68px, 9.5vw, 136px); line-height: .92; color: var(--white); margin-bottom: 30px; animation: fadeUp .8s .1s ease both; }
+    .hero-title .accent { color: var(--accent); display: block; }
+    .hero-sub { font-size: 17px; font-weight: 300; line-height: 1.75; color: #637489; max-width: 520px; margin-bottom: 48px; animation: fadeUp .8s .2s ease both; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp .8s .3s ease both; }
+
+    .btn-primary { background: var(--accent); color: #fff; padding: 15px 34px; font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background .2s, box-shadow .2s, transform .2s; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(29,140,248,.35); }
+    .btn-wa { background: #25D366; color: #fff; padding: 15px 34px; font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; display: flex; align-items: center; gap: 10px; transition: background .2s, transform .2s, box-shadow .2s; }
+    .btn-wa:hover { background: #1fba58; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.3); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 15px 34px; font-weight: 500; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: border-color .2s, color .2s, transform .2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-visual { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); width: 400px; animation: fadeIn 1s .4s ease both; }
+    .circuit-box { position: relative; width: 370px; height: 370px; border: 1px solid rgba(29,140,248,.2); display: flex; align-items: center; justify-content: center; }
+    .circuit-box::before { content: ''; position: absolute; inset: 18px; border: 1px solid rgba(29,140,248,.08); }
+    .circuit-box::after { content: ''; position: absolute; top: -1px; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: scan 3s linear infinite; }
+    @keyframes scan { 0%{top:-1px;opacity:1} 100%{top:100%;opacity:0} }
+    .chip-icon { font-size: 110px; position: relative; z-index: 2; filter: drop-shadow(0 0 24px rgba(29,140,248,.3)); animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .corner { position: absolute; width: 18px; height: 18px; }
+    .corner-tl { top:-1px;left:-1px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
+    .corner-tr { top:-1px;right:-1px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); }
+    .corner-bl { bottom:-1px;left:-1px; border-bottom:2px solid var(--accent); border-left:2px solid var(--accent); }
+    .corner-br { bottom:-1px;right:-1px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
+
+    .stats-strip { display: flex; border-top: 1px solid var(--border); }
+    .stat { flex: 1; padding: 40px 56px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--white); line-height: 1; }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    section { padding: 120px 60px; }
+    .section-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .section-tag::before { content:''; width:28px; height:1px; background:var(--accent); }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: 1; color: var(--white); margin-bottom: 20px; }
+    .section-sub { font-size: 16px; font-weight: 300; color: #4a5568; max-width: 540px; line-height: 1.8; }
+
+    #servicos { background: var(--dark); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; margin-top: 72px; background: var(--border); border: 1px solid var(--border); }
+    .service-card { background: var(--card); padding: 44px 38px; position: relative; overflow: hidden; transition: background .3s; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: #111620; }
+    .service-icon { font-size: 38px; margin-bottom: 24px; display: block; }
+    .service-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--white); margin-bottom: 14px; }
+    .service-card p { font-size: 14px; line-height: 1.8; color: #4a5568; }
+    .service-num { position: absolute; bottom: 24px; right: 28px; font-family: 'Bebas Neue', sans-serif; font-size: 60px; color: rgba(29,140,248,.06); line-height: 1; }
+
+    #produtos { background: var(--black); }
+    .products-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 72px; }
+    .product-list { display: flex; flex-direction: column; gap: 2px; }
+    .product-item { display: flex; align-items: center; gap: 18px; padding: 22px 26px; border: 1px solid var(--border); background: var(--card); transition: border-color .3s, background .3s; position: relative; overflow: hidden; }
+    .product-item::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .3s; }
+    .product-item:hover { border-color: #1d3557; background: #0d1523; }
+    .product-item:hover::after { transform: scaleY(1); }
+    .product-item-icon { font-size: 26px; }
+    .product-item h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--white); }
+    .product-item p { font-size: 13px; color: #4a5568; margin-top: 2px; }
+    .product-visual { display: flex; align-items: center; justify-content: center; }
+    .product-glow { width: 300px; height: 300px; background: radial-gradient(circle, rgba(29,140,248,.14) 0%, transparent 70%); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .product-glow-inner { font-size: 96px; filter: drop-shadow(0 0 28px rgba(29,140,248,.4)); animation: float 5s ease-in-out infinite; }
+    .product-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(29,140,248,.15); animation: spin 20s linear infinite; }
+    .product-ring::before { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 10px var(--accent2); }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    #reparacao { background: var(--dark); }
+    .repair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 72px; }
+    .repair-steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: #1a2030; line-height: 1; min-width: 52px; transition: color .3s; }
+    .step:hover .step-num { color: var(--accent); }
+    .step-content h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+    .step-content p { font-size: 14px; color: #4a5568; line-height: 1.7; }
+    .repair-highlight { background: var(--card); border: 1px solid var(--border); padding: 52px 44px; position: relative; overflow: hidden; }
+    .repair-highlight::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .repair-highlight-icon { font-size: 60px; margin-bottom: 28px; display: block; }
+    .repair-highlight h3 { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--white); line-height: 1; margin-bottom: 18px; }
+    .repair-highlight p { font-size: 15px; color: #4a5568; line-height: 1.8; margin-bottom: 28px; }
+    .repair-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { border: 1px solid var(--border); padding: 7px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #4a5568; transition: border-color .2s, color .2s, background .2s; }
+    .tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(29,140,248,.05); }
+
+    #contacto { background: var(--black); position: relative; overflow: hidden; }
+    #contacto::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(29,140,248,.06) 0%, transparent 70%); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; margin-top: 72px; }
+    .contact-info { display: flex; flex-direction: column; gap: 36px; }
+    .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+    .contact-item-icon { width: 46px; height: 46px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .contact-item h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .contact-item p { font-size: 15px; color: var(--white); }
+    .wa-contact-btn { display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: #fff; padding: 16px 32px; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 2px; margin-top: 4px; transition: background .2s, transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(37,211,102,.25); }
+    .wa-contact-btn:hover { background: #1fba58; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,.4); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select { background: var(--card); border: 1px solid var(--border); color: var(--white); padding: 14px 18px; font-family: 'Barlow', sans-serif; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s; appearance: none; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29,140,248,.1); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--card); }
+    .btn-submit { background: #25D366; color: #fff; border: none; padding: 16px 38px; font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; cursor: none; align-self: flex-start; transition: background .2s, transform .2s, box-shadow .2s; display: flex; align-items: center; gap: 10px; }
+    .btn-submit:hover { background: #1fba58; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+    footer { background: var(--dark); border-top: 1px solid var(--border); padding: 56px 60px 36px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 44px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--white); text-decoration: none; }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 36px; }
+    .footer-links a { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy, .footer-made { font-size: 12px; color: #222d3a; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    .reveal { opacity:0; transform:translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; } nav ul { display: none; }
+      section { padding: 80px 24px; } #hero { padding: 120px 24px 60px; }
+      .hero-visual { display: none; }
+      .stats-strip { flex-direction: column; } .stat { padding: 28px 24px; }
+      .products-layout, .repair-grid, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 44px 24px 28px; }
+      .footer-top { flex-direction: column; gap: 24px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .wa-float { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <a href="https://wa.me/244955232487?text=Olá!%20Gostaria%20de%20mais%20informações." target="_blank" class="wa-float" title="WhatsApp">💬</a>
+
+  <nav>
+    <a href="#" class="logo">Black<span>Side</span></a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#reparacao">Reparação</a></li>
+      <li><a href="https://wa.me/244955232487" target="_blank" class="nav-cta">Contactar</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Especialistas em Informática</div>
+      <h1 class="hero-title">Black Side<span class="accent">Solutions.</span></h1>
+      <p class="hero-sub">Venda de produtos informáticos de qualidade e reparação especializada de computadores, portáteis e periféricos. A sua solução tecnológica num só lugar.</p>
+      <div class="hero-btns">
+        <a href="#servicos" class="btn-primary">Ver Serviços</a>
+        <a href="https://wa.me/244955232487?text=Olá!%20Gostaria%20de%20falar%20convosco." target="_blank" class="btn-wa"><span>💬</span> Fale Connosco</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="circuit-box">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <span class="chip-icon">🖥️</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat reveal"><div class="stat-num">500<span>+</span></div><div class="stat-label">Clientes Satisfeitos</div></div>
+    <div class="stat reveal"><div class="stat-num">8<span>+</span></div><div class="stat-label">Anos de Experiência</div></div>
+    <div class="stat reveal"><div class="stat-num">98<span>%</span></div><div class="stat-label">Taxa de Sucesso</div></div>
+    <div class="stat reveal"><div class="stat-num">24<span>h</span></div><div class="stat-label">Diagnóstico Rápido</div></div>
+  </div>
+
+  <section id="servicos">
+    <div class="section-tag">O que fazemos</div>
+    <h2 class="section-title">Serviços</h2>
+    <p class="section-sub">Da venda ao suporte, soluções tecnológicas completas para particulares e empresas.</p>
+    <div class="services-grid reveal">
+      <div class="service-card"><span class="service-icon">🛒</span><h3>Venda de Produtos</h3><p>Computadores, portáteis, periféricos e acessórios das melhores marcas. Stock permanente e encomendas ao pedido.</p><div class="service-num">01</div></div>
+      <div class="service-card"><span class="service-icon">🔧</span><h3>Reparação de PC</h3><p>Diagnóstico e reparação de computadores de secretária e portáteis. Hardware e software, rápido e eficaz.</p><div class="service-num">02</div></div>
+      <div class="service-card"><span class="service-icon">💾</span><h3>Recuperação de Dados</h3><p>Recuperação de ficheiros perdidos em discos danificados, formatados ou corrompidos. Confidencialidade garantida.</p><div class="service-num">03</div></div>
+      <div class="service-card"><span class="service-icon">🛡️</span><h3>Segurança e Antivírus</h3><p>Remoção de vírus e malware, instalação de proteção e configuração de sistemas seguros.</p><div class="service-num">04</div></div>
+      <div class="service-card"><span class="service-icon">🌐</span><h3>Redes e Wi-Fi</h3><p>Configuração de redes domésticas e empresariais, routers, switches e soluções Wi-Fi de alto desempenho.</p><div class="service-num">05</div></div>
+      <div class="service-card"><span class="service-icon">⚙️</span><h3>Assistência Técnica</h3><p>Manutenção preventiva, upgrades de componentes, limpeza interna e otimização de sistemas.</p><div class="service-num">06</div></div>
+    </div>
+  </section>
+
+  <section id="produtos">
+    <div class="section-tag">Catálogo</div>
+    <h2 class="section-title">Produtos em Stock</h2>
+    <p class="section-sub">As melhores marcas com qualidade e durabilidade garantidas.</p>
+    <div class="products-layout">
+      <div class="product-list reveal">
+        <div class="product-item"><span class="product-item-icon">💻</span><div><h4>Portáteis & Laptops</h4><p>Dell, HP, Lenovo, ASUS, Acer e mais</p></div></div>
+        <div class="product-item"><span class="product-item-icon">🖥️</span><div><h4>Computadores de Secretária</h4><p>Soluções completas para trabalho e gaming</p></div></div>
+        <div class="product-item"><span class="product-item-icon">🖨️</span><div><h4>Impressoras & Scanners</h4><p>Inkjet, laser, multifunções — tinteiros incluídos</p></div></div>
+        <div class="product-item"><span class="product-item-icon">🖱️</span><div><h4>Periféricos & Acessórios</h4><p>Teclados, ratos, auriculares, hubs USB</p></div></div>
+        <div class="product-item"><span class="product-item-icon">📦</span><div><h4>Componentes Internos</h4><p>RAM, SSD, HDD, placas gráficas, processadores</p></div></div>
+        <div class="product-item"><span class="product-item-icon">📡</span><div><h4>Redes & Conectividade</h4><p>Routers, switches, cabos, adaptadores</p></div></div>
+      </div>
+      <div class="product-visual reveal">
+        <div class="product-glow"><div class="product-ring"></div><span class="product-glow-inner">⚡</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reparacao">
+    <div class="section-tag">Reparação</div>
+    <h2 class="section-title">Como Funciona</h2>
+    <p class="section-sub">Um processo simples, transparente e rápido. Sem surpresas na fatura.</p>
+    <div class="repair-grid">
+      <div class="repair-steps reveal">
+        <div class="step"><div class="step-num">01</div><div class="step-content"><h4>Entrega do Equipamento</h4><p>Traga o seu computador à nossa loja ou agende uma recolha. Disponível para deslocação.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-content"><h4>Diagnóstico Gratuito</h4><p>Avaliação completa em até 24 horas. Recebe um orçamento detalhado sem compromisso.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-content"><h4>Reparação Especializada</h4><p>Com a sua aprovação, avançamos com a reparação usando peças certificadas e de qualidade.</p></div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-content"><h4>Entrega com Garantia</h4><p>Equipamento testado, limpo e pronto a usar. Garantia de 90 dias em todas as reparações.</p></div></div>
+      </div>
+      <div class="repair-highlight reveal">
+        <span class="repair-highlight-icon">🔩</span>
+        <h3>Reparamos PCs & Portáteis</h3>
+        <p>Desde avarias de hardware a problemas de software, vírus, ecrãs partidos, baterias, teclados e muito mais.</p>
+        <div class="repair-tags">
+          <span class="tag">Ecrã Partido</span><span class="tag">Bateria</span><span class="tag">Teclado</span>
+          <span class="tag">Placa-mãe</span><span class="tag">Vírus</span><span class="tag">Windows</span>
+          <span class="tag">Disco Cheio</span><span class="tag">Overheating</span><span class="tag">Porta USB</span><span class="tag">Carregador</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-tag">Fale Connosco</div>
+    <h2 class="section-title">Contacto</h2>
+    <p class="section-sub">Tem uma dúvida, quer um orçamento ou precisa de suporte? Estamos aqui para ajudar.</p>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="contact-item"><div class="contact-item-icon">📍</div><div><h4>Morada</h4><p>Luanda, Angola</p></div></div>
+        <div class="contact-item"><div class="contact-item-icon">📞</div><div><h4>WhatsApp / Telefone</h4><p>+244 955 232 487</p></div></div>
+        <div class="contact-item"><div class="contact-item-icon">✉️</div><div><h4>Email</h4><p>info@blacksidesolutions.ao</p></div></div>
+        <div class="contact-item"><div class="contact-item-icon">🕐</div><div><h4>Horário</h4><p>Segunda a Sexta: 9h–19h<br>Sábado: 10h–14h</p></div></div>
+        <a href="https://wa.me/244955232487?text=Olá!%20Gostaria%20de%20obter%20mais%20informações." target="_blank" class="wa-contact-btn">💬 &nbsp;Iniciar Conversa no WhatsApp</a>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group"><label>Nome</label><input type="text" id="f-nome" placeholder="O seu nome"/></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemplo.com"/></div>
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <select id="f-assunto">
+            <option>Orçamento de Reparação</option>
+            <option>Compra de Produto</option>
+            <option>Suporte Técnico</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensagem</label><textarea id="f-msg" placeholder="Descreva o seu pedido ou problema..."></textarea></div>
+        <button class="btn-submit" id="waBtn">💬 Enviar via WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <a href="#" class="footer-logo">Black<span>Side</span> Solutions</a>
+      <div class="footer-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#reparacao">Reparação</a>
+        <a href="#contacto">Contacto</a>
+        <a href="admin.html">⚙ Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Black Side Solutions. Todos os direitos reservados.</p>
+      <p class="footer-made">Luanda, Angola</p>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+    (function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,.service-card,.product-item,.step').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cursor.style.width='22px'; cursor.style.height='22px'; ring.style.width='56px'; ring.style.height='56px'; });
+      el.addEventListener('mouseleave',()=>{ cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='38px'; ring.style.height='38px'; });
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }),{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // WhatsApp form submit
+    document.getElementById('waBtn').addEventListener('click',()=>{
+      const nome = document.getElementById('f-nome').value || 'um cliente';
+      const assunto = document.getElementById('f-assunto').value;
+      const msg = document.getElementById('f-msg').value || '';
+      const text = encodeURIComponent('Olá! Sou ' + nome + '.\nAssunto: ' + assunto + '\n' + msg);
+      window.open('https://wa.me/244955232487?text=' + text, '_blank');
+    });
+  </script>
+</body>
+</html>
